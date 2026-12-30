@@ -1,55 +1,32 @@
-// BFS 문제 (3가지 방법 중 선택)
-// 3 곱하기 → 2 곱하기 → n 더하기 순으로 연산을 줄여준다.
+// bfs로 풀기
+// 방문 여부는 꼭 체크해야함!!! (메모리 초과)
 import java.util.*;
 class Solution {
     public int solution(int x, int y, int n) {
-        if (x==y) { // 엣지 케이스
-            return 0;
-        }
+        boolean[] visited = new boolean[y+1];
+        Queue<int[]> queue = new ArrayDeque<>();
+        queue.add(new int[]{x,0}); // x, 횟수
+        visited[x]=true;
         
-        Deque<int[]> deq = new ArrayDeque<>();
-
-        deq.add(getArr(three(y), 1));
-        deq.add(getArr(two(y), 1));
-        deq.add(getArr(one(y,n), 1));
-        
-        while (!deq.isEmpty()){
-            int[] tuple=deq.pollFirst();  // 현재 값, 연산 횟수
-            if (tuple[0]<=0){
-                continue;
-            }
-            if (tuple[0]==x){
-                return tuple[1];
+        while(!queue.isEmpty()){
+            int[] current = queue.poll();
+            int cx = current[0];
+            int cost = current[1];
+            
+            if (cx==y){
+                return cost;
             }
             
-            deq.add(getArr(three(tuple[0]), tuple[1]+1));
-            deq.add(getArr(two(tuple[0]), tuple[1]+1));
-            deq.add(getArr(one(tuple[0],n), tuple[1]+1));
+            int[] next = {cx*3, cx*2,cx+n};
+            
+            for (int i = 0; i<3; i++){
+                int nx = next[i];
+                if (nx<=y && visited[nx]==false){
+                    queue.add(new int[]{nx,cost+1});
+                    visited[nx]=true;
+                }
+            }
         }
-        
         return -1;
-    }
-    
-    private int[] getArr(int a, int b){
-        int[] tuple={a,b};
-        return tuple;
-    }
-    
-    private int three(int i){
-        if (i%3==0){
-            return i/3;
-        }
-        return 0;
-    }
-    
-    private int two(int i){
-        if (i%2==0){
-            return i/2;
-        }
-        return 0;
-    }
-    
-    private int one(int i, int n){
-        return i-n;
     }
 }
