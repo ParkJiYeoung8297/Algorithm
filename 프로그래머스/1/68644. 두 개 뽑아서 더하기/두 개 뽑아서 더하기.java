@@ -1,14 +1,18 @@
+// 형변환과 정렬 기억하기
 import java.util.*;
 class Solution {
     public int[] solution(int[] numbers) {
-        Set<Integer> setInt = new HashSet<>();
-        for (int i = 0; i<numbers.length-1;i++){
-            for (int j = i+1; j<numbers.length;j++){
-                setInt.add(numbers[i]+numbers[j]);
+        HashSet<Integer> hashSet = new HashSet<>();
+        for(int i = 0; i < numbers.length; i++){
+            for(int j = i+1; j < numbers.length; j++){
+                hashSet.add(numbers[i]+numbers[j]);
             }
         }
-        int[] answer=setInt.stream().mapToInt(Integer::intValue).toArray();
-         Arrays.sort(answer);
+
+        int[] answer = hashSet.stream()
+                .mapToInt(Integer::intValue)
+                .toArray();
+        Arrays.sort(answer);
         return answer;
     }
 }
